@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevOps Nexus - Premium Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Floating animated DevOps icons (Global Background) -->
+  <div class="floating-icons">
+    <span class="float-icon" style="--delay:0s; --x:10%; --y:15%;">🐳</span>
+    <span class="float-icon" style="--delay:1.5s; --x:85%; --y:20%;">☸️</span>
+    <span class="float-icon" style="--delay:0.8s; --x:15%; --y:75%;">⚙️</span>
+    <span class="float-icon" style="--delay:2.2s; --x:80%; --y:70%;">📦</span>
+    <span class="float-icon" style="--delay:0.4s; --x:50%; --y:10%;">🔄</span>
+    <span class="float-icon" style="--delay:1.8s; --x:25%; --y:45%;">🏗️</span>
+    <span class="float-icon" style="--delay:3s; --x:70%; --y:45%;">📊</span>
+    <span class="float-icon" style="--delay:2.6s; --x:40%; --y:80%;">🔧</span>
+  </div>
+
+  <!-- Login Screen Overlay -->
+  <div class="login-overlay" id="login-overlay">
+    
+    <!-- Matrix background -->
+    <div class="matrix-bg" id="matrix-bg"></div>
+    
+    <div class="login-card">
+      <div class="login-glow"></div>
+      <div class="logo-box animated-logo">
+        <svg viewBox="0 0 100 100" width="45" height="45" class="devops-infinity">
+          <path d="M25,50 C25,35 40,35 50,50 C60,65 75,65 75,50 C75,35 60,35 50,50 C40,65 25,65 25,50 Z" 
+                fill="none" stroke="var(--teal-primary)" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 class="page-title" style="font-size: 1.8rem; margin-bottom: 0.5rem;">DEVOPS NEXUS</h2>
+      <p style="color: var(--teal-primary); font-weight: 600; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 1.5rem;">NT548 — CÔNG NGHỆ DEVOPS VÀ ỨNG DỤNG</p>
+      
+      <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; padding: 0 1rem;">
+        <p class="login-welcome" style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin: 0;">
+          Chào mừng bạn đến với kho ôn tập của <strong style="white-space: nowrap; color: var(--teal-primary);">Double-N 💖</strong><br>
+          <span style="font-size: 0.85rem; display: inline-block; margin-top: 0.5rem;">Đăng nhập để bắt đầu luyện đề và theo dõi tiến độ nhé!</span>
+        </p>
+      </div>
+      
+      <button id="btn-login" class="google-btn">
+        <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg"><g transform="matrix(1, 0, 0, 1, 27.009001, -39.238998)"><path fill="#4285F4" d="M -3.264 51.509 C -3.264 50.719 -3.334 49.969 -3.454 49.239 L -14.754 49.239 L -14.754 53.749 L -8.284 53.749 C -8.574 55.229 -9.424 56.479 -10.684 57.329 L -10.684 60.329 L -6.824 60.329 C -4.564 58.239 -3.264 55.159 -3.264 51.509 Z"/><path fill="#34A853" d="M -14.754 63.239 C -11.514 63.239 -8.804 62.159 -6.824 60.329 L -10.684 57.329 C -11.764 58.049 -13.134 58.489 -14.754 58.489 C -17.884 58.489 -20.534 56.379 -21.484 53.529 L -25.464 53.529 L -25.464 56.619 C -23.494 60.539 -19.444 63.239 -14.754 63.239 Z"/><path fill="#FBBC05" d="M -21.484 53.529 C -21.734 52.809 -21.864 52.039 -21.864 51.239 C -21.864 50.439 -21.724 49.669 -21.484 48.949 L -21.484 45.859 L -25.464 45.859 C -26.284 47.479 -26.754 49.299 -26.754 51.239 C -26.754 53.179 -26.284 54.999 -25.464 56.619 L -21.484 53.529 Z"/><path fill="#EA4335" d="M -14.754 43.989 C -12.984 43.989 -11.404 44.599 -10.154 45.789 L -6.734 42.369 C -8.804 40.429 -11.514 39.239 -14.754 39.239 C -19.444 39.239 -23.494 41.939 -25.464 45.859 L -21.484 48.949 C -20.534 46.099 -17.884 43.989 -14.754 43.989 Z"/></g></svg>
+        Đăng nhập bằng Google
+      </button>
+      
+      <p style="color: var(--text-muted); font-size: 0.75rem; margin-top: 1.5rem; opacity: 0.6;">© 2026 Double-N • Chúc các tình yêu 9+! 💖</p>
+      
+      <div id="login-error" style="color: var(--error-color); margin-top: 1rem; font-size: 0.85rem;" class="hidden">
+        Lỗi đăng nhập. Vui lòng thử lại.
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-wrapper hidden" id="main-app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-box">
+          <svg viewBox="0 0 100 100" width="30" height="30" class="devops-infinity">
+            <path d="M25,50 C25,35 40,35 50,50 C60,65 75,65 75,50 C75,35 60,35 50,50 C40,65 25,65 25,50 Z" 
+                  fill="none" stroke="var(--teal-primary)" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 class="logo-text">DEVOPS NEXUS</h1>
+      </div>
+
+      <!-- User Profile -->
+      <div class="user-profile">
+        <img src="https://via.placeholder.com/40" alt="Avatar" id="user-avatar" class="user-avatar">
+        <div class="user-info">
+          <p class="user-name" id="user-name">Người Dùng</p>
+          <button id="btn-logout" class="logout-btn">Đăng xuất</button>
+        </div>
+      </div>
+      
+      <div class="sidebar-content">
+        <div class="nav-section">
+          <p class="nav-title">TRẮC NGHIỆM</p>
+          <button class="nav-item active" id="nav-home">
+            <span class="nav-icon">📋</span> Chọn Bộ Đề
+          </button>
+          <button class="nav-item" id="nav-history">
+            <span class="nav-icon">🕒</span> Lịch Sử Bài Làm
+          </button>
+          <button class="nav-item" id="nav-leaderboard">
+            <span class="nav-icon">🏆</span> Bảng Xếp Hạng
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <p class="nav-title">TỰ LUẬN</p>
+          <button class="nav-item" id="nav-essay">
+            <span class="nav-icon">📝</span> Ngân Hàng Đề Thi
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <p class="nav-title">TÀI LIỆU</p>
+          <button class="nav-item" id="nav-study">
+            <span class="nav-icon">📚</span> Tài Liệu Ôn Tập
+          </button>
+        </div>
+
+        <div class="stats-section hidden" id="sidebar-stats">
+          <p class="nav-title">TIẾN ĐỘ HIỆN TẠI</p>
+          <div class="stat-box">
+            <p class="stat-label">Bộ Đề</p>
+            <p class="stat-value" id="stat-set-name">---</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-label">Đã Trả Lời</p>
+            <p class="stat-value"><span id="stat-answered" class="text-teal">0</span> / <span id="stat-total">35</span></p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-label">Chính Xác</p>
+            <p class="stat-value" id="stat-accuracy">0%</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-label">Thời Gian</p>
+            <p class="stat-value text-teal" id="stat-timer" style="font-family: var(--font-mono);">00:00</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="sidebar-footer">
+        <p>NT548 - Công nghệ DevOps và Ứng dụng</p>
+        <p class="sub-text">Powered by Double-N</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div style="display: flex; gap: 0.5rem; align-items: center; margin-right: 1.5rem;">
+          <button id="sidebar-toggle" class="sidebar-toggle-btn" title="Ẩn/Hiện Menu">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="var(--teal-primary)">
+              <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+            </svg>
+          </button>
+          <button id="theme-toggle" class="theme-btn" title="Bật/Tắt Giao diện Sáng Tối" style="margin-left: 0;">☀️</button>
+        </div>
+        <div class="header-badge" style="flex-shrink: 0;">
+          <span class="pulse-dot"></span> HỆ THỐNG SẴN SÀNG
+        </div>
+        <div class="welcome-text-container" style="flex-grow: 1; margin-left: 2rem; font-weight: 600; color: var(--teal-primary); font-size: 0.95rem;">
+          <span id="dynamic-welcome-text"></span><span class="cursor">|</span>
+        </div>
+      </header>
+
+      <!-- Scrollable Main Content -->
+      <main class="content-area">
+        
+        <!-- View 1: Menu (Deck Selection) -->
+        <div class="view-section" id="view-menu">
+          <div class="page-title-box">
+            <h2 class="page-title">CHỌN ĐỀ TRẮC NGHIỆM</h2>
+            <p class="page-subtitle">Chọn một bộ đề bên dưới để bắt đầu làm bài nhé!</p>
+            
+            <!-- Master Test Toggle -->
+            <div class="master-test-toggle-container" style="margin-top: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem;">
+              <span style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600;">Chế độ Master Test</span>
+              <label class="switch">
+                <input type="checkbox" id="master-test-toggle">
+                <span class="slider round"></span>
+              </label>
+            </div>
+            
+            <!-- Master Test Active Status Banner -->
+            <div id="master-test-active-banner" class="hidden" style="background: linear-gradient(90deg, rgba(255, 215, 0, 0.1) 0%, rgba(94, 234, 212, 0.05) 100%); border-left: 4px solid #FFD700; padding: 0.75rem 1rem; margin-top: 1.5rem; border-radius: 6px; text-align: left; display: flex; align-items: center; gap: 0.75rem; animation: slideDown 0.3s ease;">
+              <i class="fa-solid fa-crown" style="color: #FFD700; font-size: 1.2rem; animation: pulse 2s infinite;"></i>
+              <span style="color: var(--text-main); font-size: 0.9rem;">Bạn đang ở <strong>Chế độ Master Test</strong>. Vui lòng chọn ít nhất 3 bộ đề!</span>
+            </div>
+          </div>
+          
+          <div class="deck-grid" id="deck-grid">
+            <!-- Inject cards here via JS -->
+          </div>
+
+        <!-- Master Test FAB -->
+          <button id="master-test-fab" class="floating-action-button hidden">
+            <span>Bắt đầu Master Test (0)</span>
+            <i class="fa-solid fa-play"></i>
+          </button>
+          
+          <div id="master-test-tutorial" class="tutorial-overlay hidden">
+            <div class="tutorial-box">
+              <h3>Chế Độ Master Test</h3>
+              <p>Hãy chọn ít nhất <strong>3 bộ đề bất kỳ</strong> bên dưới bằng cách bấm vào chúng.</p>
+              <p>Hệ thống sẽ gộp tất cả câu hỏi, xáo trộn và chọn ngẫu nhiên <strong>40 câu</strong> để tạo thành thử thách tối thượng cho bạn!</p>
+              <button id="btn-close-tutorial" class="primary-btn" style="margin-top: 1rem; width: 100%;">Đã hiểu! Bắt đầu chọn</button>
+            </div>
+          </div>
+          
+          <!-- Master Test Confirm Modal -->
+          <div id="master-test-confirm" class="tutorial-overlay hidden">
+            <div class="tutorial-box" style="border-color: #FFD700; box-shadow: 0 10px 40px rgba(255, 215, 0, 0.2);">
+              <h3 style="color: #FFD700;">Sẵn sàng chiến đấu?</h3>
+              <p style="margin-bottom: 0.5rem;">Bạn đã chọn <strong id="confirm-sets-count" style="color: #FFD700; background: rgba(255, 215, 0, 0.1);">3</strong> bộ đề.</p>
+              <p>Hệ thống sẽ bốc ngẫu nhiên 40 câu hỏi. <strong style="color: #FFD700; background: transparent; padding: 0;">Thời gian làm bài sẽ được tính ngay khi bạn bấm nút xác nhận!</strong></p>
+              <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                <button id="btn-cancel-master-test" class="secondary-btn" style="flex: 1;">Hủy</button>
+                <button id="btn-start-master-test-confirm" class="primary-btn" style="flex: 1; background: #FFD700; color: #111; border: none; font-weight: bold;">Chiến Ngay!</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 7: Essay List -->
+        <div class="view-section hidden" id="view-essay">
+          <div class="page-title-box">
+            <h2 class="page-title">ĐỀ THI TỰ LUẬN</h2>
+            <p class="page-subtitle">Các câu hỏi tự luận giúp ôn tập phản xạ tư duy.</p>
+          </div>
+          <div class="deck-grid" id="essay-grid">
+            <!-- Essay sets injected here -->
+          </div>
+        </div>
+
+        <!-- View 8: Essay Detail -->
+        <div class="view-section hidden" id="view-essay-detail">
+          <div class="page-title-box" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h2 class="page-title" id="essay-detail-title">TÊN BỘ ĐỀ</h2>
+              <p class="page-subtitle" id="essay-detail-subtitle">Mô tả bộ đề.</p>
+            </div>
+            <button id="btn-back-essay" class="secondary-btn">Quay Lại</button>
+          </div>
+          <div id="essay-container" style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem;">
+            <!-- Essay items injected here -->
+          </div>
+        </div>
+
+        <!-- View 2: History -->
+
+        <!-- View 9: Study Materials List -->
+        <div class="view-section hidden" id="view-study">
+          <div class="page-title-box">
+            <h2 class="page-title">TÀI LIỆU ÔN TẬP</h2>
+            <p class="page-subtitle">12 chương kiến thức tổng hợp từ slide bài giảng.</p>
+          </div>
+          <div class="deck-grid" id="study-grid"></div>
+        </div>
+
+        <!-- View 10: Study Detail -->
+        <div class="view-section hidden" id="view-study-detail">
+          <div class="page-title-box" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h2 class="page-title" id="study-detail-title">TÊN TÀI LIỆU</h2>
+              <p class="page-subtitle" id="study-detail-subtitle">Nội dung chi tiết.</p>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+              <div class="zoom-controls" style="display: flex; gap: 0.5rem; background: var(--bg-panel); padding: 0.5rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                <button id="btn-zoom-out" class="icon-btn" title="Thu nhỏ" style="background: transparent; color: var(--text-main); border: none; cursor: pointer; font-size: 1.2rem;">➖</button>
+                <button id="btn-zoom-reset" class="icon-btn" title="Mặc định" style="background: transparent; color: var(--text-main); border: none; cursor: pointer; font-size: 1.2rem;">↺</button>
+                <button id="btn-zoom-in" class="icon-btn" title="Phóng to" style="background: transparent; color: var(--text-main); border: none; cursor: pointer; font-size: 1.2rem;">➕</button>
+              </div>
+              <button id="btn-back-study" class="secondary-btn">Quay Lại</button>
+            </div>
+          </div>
+          <div id="study-container" class="study-content" style="margin-top: 2rem; background: var(--bg-panel); padding: 2rem; border-radius: 12px; border: 1px solid var(--border-color); transform-origin: top left; transition: transform 0.2s ease;">
+            <!-- Content injected here -->
+          </div>
+        </div>
+
+        <!-- View 2: History -->
+        <div class="view-section hidden" id="view-history">
+          <div class="page-title-box">
+            <h2 class="page-title">LỊCH SỬ BÀI LÀM</h2>
+            <p class="page-subtitle">Xem lại các kết quả thi trước đây của bạn.</p>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Thời gian</th>
+                  <th>Bộ đề</th>
+                  <th>Điểm số</th>
+                  <th>Tỷ lệ</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody">
+                <!-- History rows injected here -->
+                <tr><td colspan="4" style="text-align: center;">Đang tải dữ liệu...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- View 6: History Detail -->
+        <div class="view-section hidden" id="view-history-detail">
+          <div class="page-title-box" style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <h2 class="page-title">CHI TIẾT BÀI LÀM</h2>
+              <p class="page-subtitle" id="detail-subtitle">Xem lại từng câu đúng/sai.</p>
+            </div>
+            <button id="btn-back-history" class="secondary-btn">Quay Lại</button>
+          </div>
+          <div id="history-detail-container" style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem;">
+            <!-- Questions injected here via JS -->
+          </div>
+        </div>
+
+        <!-- View 3: Leaderboard -->
+        <div class="view-section hidden" id="view-leaderboard">
+          <div class="page-title-box">
+            <h2 class="page-title">BẢNG XẾP HẠNG TOP 10</h2>
+            <p class="page-subtitle">Những người có điểm số cao nhất hệ thống.</p>
+          </div>
+          <div class="leaderboard-controls" style="margin-bottom: 1.5rem; text-align: right;">
+            <select id="leaderboard-filter" class="form-select" style="padding: 0.5rem 1rem; border-radius: 8px; background: var(--bg-panel); color: var(--text-main); border: 1px solid var(--border-color); outline: none; cursor: pointer; font-family: var(--font-main);">
+              <!-- Options injected via JS -->
+            </select>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Hạng</th>
+                  <th>Người dùng</th>
+                  <th>Bộ đề</th>
+                  <th>Thời gian</th>
+                  <th>Điểm số</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-tbody">
+                <!-- Leaderboard rows injected here -->
+                <tr><td colspan="5" style="text-align: center;">Đang tải dữ liệu...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- View 4: Quiz Area -->
+        <div class="view-section hidden" id="view-quiz">
+          <div class="quiz-top-bar">
+            <div class="progress-container">
+              <div class="progress-info">
+                <span class="progress-label">Tiến trình bài thi</span>
+                <span class="progress-text">Câu <span id="current-question-num" class="text-teal">1</span> / <span id="total-questions">35</span></span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-panel">
+            <div class="question-header">
+              <h2 id="question-text">Đang tải câu hỏi...</h2>
+            </div>
+            <div class="options-container" id="options-container">
+              <!-- Options injected here -->
+            </div>
+          </div>
+
+          <div class="explanation-container hidden" id="explanation-container">
+            <div class="explanation-grid">
+              <div class="explanation-box correct-box">
+                <div class="box-header">
+                  <span class="box-icon">✅</span>
+                  <h3>LÝ DO ĐÁP ÁN ĐÚNG</h3>
+                </div>
+                <p id="correct-explanation-text"></p>
+              </div>
+
+              <div class="explanation-box wrong-box">
+                <div class="box-header">
+                  <span class="box-icon">❌</span>
+                  <h3>PHÂN TÍCH ĐÁP ÁN SAI</h3>
+                </div>
+                <ul id="wrong-explanation-list">
+                  <!-- Injected via JS -->
+                </ul>
+              </div>
+            </div>
+            
+            <div class="action-footer">
+              <div class="reference-badge hidden" id="reference-badge">
+                <span class="ref-icon">📄</span>
+                <span class="ref-label">Khuyên dùng xem lại:</span>
+                <span class="ref-file" id="reference-file-name">01_DevOps.md</span>
+              </div>
+              <button id="next-btn" class="primary-btn">CÂU TIẾP THEO ➔</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 5: Result Area -->
+        <div class="view-section hidden" id="view-result">
+          <div class="result-panel">
+            <h2 class="result-title">KẾT QUẢ ĐÁNH GIÁ</h2>
+            <div class="score-circle">
+              <span class="score-number" id="final-score">0</span>
+              <span class="score-total">/ <span id="final-total">35</span></span>
+            </div>
+            <p id="score-message" class="score-message">Đang lưu điểm lên hệ thống...</p>
+            <div class="result-actions">
+              <button id="restart-btn" class="primary-btn">LÀM LẠI BỘ ĐỀ NÀY</button>
+              <button id="home-btn-result" class="secondary-btn">CHỌN ĐỀ KHÁC</button>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <p>© 2026 Bản quyền thuộc về Double-N. Chúc các tình yêu 9+! 💖</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad: false, theme: 'dark', themeVariables: {primaryColor: '#1e3a5f', primaryTextColor: '#e2e8f0', lineColor: '#5eead4', primaryBorderColor: '#5eead4'}});</script>
+  <script src="study-data.js"></script>
+  <script src="data.js"></script>
+  <!-- Load app.js as a module to use ES6 imports for Firebase -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
